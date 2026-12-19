@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Agenda Meeting Ekspor Kopi Temanggung</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script src="jspdf.umd.min.js"></script>
+<style>
+:root{color-scheme:light;--bg:#fbf8f1;--card:#fffefb;--tx:#2a2a24;--mut:#7a7768;--g:#3b5a40;--gl:#f0eadc;--fld:#fffdf4;--bd:#dccfa8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:14px}
+h1{font-size:21px;margin:6px 0 2px;color:var(--g)}
+.sub{color:var(--mut);margin:0 0 8px;font-size:13px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--gl)}
+.prog{flex:1;min-width:140px;font-size:13px;color:var(--mut)}
+.prog i{display:block;height:6px;background:var(--gl);border-radius:3px;margin-top:4px;overflow:hidden}
+.prog b{display:block;height:100%;width:0;background:var(--g);transition:width .2s}
+button{font:inherit;font-size:13px;padding:8px 13px;border-radius:8px;border:1px solid var(--g);background:var(--g);color:#fff;cursor:pointer}
+button.o{background:transparent;color:var(--g)}
+.hint{background:var(--gl);border-radius:8px;padding:8px 12px;font-size:13px;margin:10px 0}
+.sec{background:var(--card);border-radius:10px;margin:14px 0;overflow:hidden;border:1px solid var(--gl)}
+.sh{background:#e9f0e4;color:var(--g);border-bottom:1px solid #dbe6d3;padding:9px 14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sh b{font-size:15px}.sh span{font-size:12px;opacity:.75}
+.sb{padding:6px 14px 12px}
+.it{padding:8px 0;border-bottom:1px solid var(--gl)}
+.it:last-of-type{border-bottom:0}
+label.q{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:500}
+input[type=checkbox]{width:19px;height:19px;margin-top:2px;accent-color:var(--g);flex:none}
+.ch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0 29px}
+.chip{background:transparent;color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:5px 11px;font-size:13px}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.oth{margin:6px 0 0 29px;width:calc(100% - 29px)}
+.fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0 4px}
+.fr small,.nt small{display:block;color:var(--mut);font-size:11.5px;margin-bottom:2px}
+input[type=text],textarea{width:100%;font:inherit;font-size:14px;color:var(--tx);background:var(--fld);border:1px solid var(--bd);border-radius:6px;padding:7px 8px}
+textarea{min-height:56px;resize:vertical;overflow:hidden}
+.nt{margin-top:8px}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-align:left;color:var(--mut);padding:2px 4px}
+td{padding:2px 4px}
+.hid{display:none}
+@media(max-width:560px){table,thead,tbody,tr,td{display:block}thead{display:none}tr{border:1px solid var(--gl);border-radius:8px;padding:6px;margin-bottom:8px}}
+@media print{
+ :root{--bg:#fff;--card:#fff;--tx:#000;--mut:#555;--g:#3b5a40;--gl:#eef3ee;--fld:#fff9e6;--bd:#b9a46a}
+ body{background:#fff;font-size:12px}
+ .bar,.hint,.noprint{display:none!important}
+ main{padding:0;max-width:none}
+ .chip:not(.on){display:none}
+ .sh,.chip.on,input,textarea{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sec{break-inside:avoid-page;border:1px solid #ccc}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Agenda Meeting: Ekspor Kopi Temanggung</h1>
+<p class="sub">Green beans &middot; ketuk pilihan atau isi sendiri. Jawaban tersimpan otomatis di perangkat ini. (versi 4)</p>
+<div class="bar">
+ <div class="prog"><span id="pt"></span><i><b id="pb"></b></i></div>
+ <button id="dl">Unduh PDF</button>
+ <button class="o" id="rs">Kosongkan</button>
+</div>
+<div id="err" class="noprint" style="color:#a33;font-size:13px;margin:6px 0"></div>
+<div class="hint noprint">Tips: di HP, pilih menu browser lalu <b>Tambahkan ke layar utama</b> / <b>Install app</b> supaya bisa dibuka seperti aplikasi, bahkan tanpa internet.</div>
+<div id="top"></div>
+<div id="app"></div>
+<div class="sec"><div class="sh"><b>Keputusan dan Action Items</b><span>Diisi saat meeting</span></div><div class="sb">
+<table><thead><tr><th style="width:46%">Tugas</th><th>PIC</th><th>Deadline</th><th>Status</th></tr></thead><tbody id="ai"></tbody></table>
+<div class="nt"><small>Keputusan utama meeting</small><textarea data-k="dec" style="min-height:80px"></textarea></div>
+<div class="nt"><small>Pertanyaan yang masih terbuka</small><textarea data-k="open" style="min-height:64px"></textarea></div>
+</div></div>
+</main>
+<script>
+// item: [teks, [pilihan], multi]  ; field: label
+var S=[
+["1. Produk","Bagian: Partner",[
+["Produk fokus",["Arabica","Robusta","Arabica + Robusta"]],
+["Proses",["Natural","Washed","Honey","Giling basah"]],
+["Spesifikasi yang bisa dijamin",["Kadar air","Defect","Screen size","Skor cupping"],1],
+["Hasil cupping / uji lab",["Sudah ada","Belum, akan dibuat","Tidak perlu"]],
+["Konsistensi sampel dengan barang kirim",["Satu lot tunggal","Blend beberapa lot","Belum pasti"]],
+["Kapasitas, jadwal panen, stok",["Stok ada sekarang","Tunggu panen"]],
+["Supplier cadangan",["Sudah ada","Sedang dicari","Belum ada"]]],
+["Produk terpilih","Kapasitas (ton/bulan)","Stok tersedia (ton)"]],
+["2. Sampel","Bagian: Bersama",[
+["Jumlah lot sampel",["3","4","5"]],
+["Ukuran sampel per paket",["250 g","300 g"]],
+["Siapa mengemas dan memberi label",["Partner","Saya","Bergantian"]],
+["Siapa menanggung biaya sampel dan kurir",["Saya","Partner","Dibagi dua"]]],
+["Tanggal sampel siap","Jumlah paket","Anggaran sampel + kurir (Rp)"]],
+["3. Harga dan margin","Bagian: Bersama (paling penting)",[
+["Harga beli dari partner, franco di",["Gudang petani","Gudang partner","Pelabuhan"]],
+["Biaya lain yang dihitung",["Sortir","Packing","Transport ke pelabuhan","Fee undername","Fumigasi","Phytosanitary","COO"],1],
+["Pembagian keuntungan (saya : partner)",["50 : 50","60 : 40","70 : 30"]],
+["Dasar harga jual",["Acuan pasar + differential","Harga tetap"]],
+["Masa berlaku penawaran",["3 hari","5 hari","7 hari"]],
+["Risiko kalau harga naik setelah kontrak",["Saya","Partner","Dibagi dua","Klausul penyesuaian harga"]]],
+["Harga beli (Rp/kg)","Total biaya lain (Rp/kg)","Margin target (%)"]],
+["4. Arus uang dan risiko","Bagian: Bersama",[
+["Pembiaya pembelian barang (modal kerja)",["Saya","Partner","Patungan"]],
+["Termin bayar buyer",["DP 30%","DP 50%","L/C at sight"]],
+["Kapan partner dibayar",["Setelah DP buyer","Sebelum kapal berangkat","Setelah pelunasan"]],
+["Kalau buyer batal atau klaim kualitas",["Saya tanggung","Partner tanggung","Dibagi dua"]],
+["Perjanjian tertulis kerja sama",["Sudah ada","Dibuat minggu ini","Belum"]]],[]],
+["5. Dokumen dan legal","Bagian: Anda",[
+["Status undername",["Sudah siap","Sedang diurus","Belum"]],
+["Dokumen dari partner",["Data barang","Fumigasi","Uji lab","Asal barang"],1],
+["Sertifikasi tambahan",["Tidak perlu","Organik","Rainforest"]],
+["Syarat kemasan dan marking",["Karung jute 60 kg","GrainPro + jute","Sesuai buyer"]]],[]],
+["6. Logistik","Bagian: Bersama",[
+["Pelabuhan asal",["Semarang","Surabaya"]],
+["Ukuran kiriman pertama",["LCL","1 x 20 ft","Air freight (kecil)"]],
+["Freight forwarder dicari oleh",["Saya","Partner"]],
+["Pre-shipment inspection oleh",["Saya","Partner","Pihak ketiga"]]],
+["Lead time PO ke pelabuhan (minggu)"]],
+["7. Pemasaran dan buyer","Bagian: Anda (partner perlu tahu)",[
+["Pembagian tugas cari buyer",["Saya cari buyer, partner siapkan materi","Dibagi per negara"]],
+["Materi dari partner",["Foto kebun","Profil petani","Skor cupping"],1],
+["Website satu halaman",["Setuju, dibuat","Nanti dulu"]],
+["Anggaran awal untuk",["Sampel","Kurir","Website","Pameran"],1]],
+["Batas waktu materi partner","Anggaran pemasaran (Rp)"]],
+["8. Rencana waktu 8 minggu","Bagian: Bersama",[
+["Frekuensi check-in",["Mingguan","2x seminggu","2 mingguan"]],
+["Target mingguan",["Sudah disepakati","Belum"]],
+["Kalau minggu ke-4 belum ada balasan serius",["Ganti target pasar","Tambah sampel","Turunkan harga","Lanjut"],1]],
+["Hari / jam check-in"]]
+];
+var KEY="agenda-kopi-v2",D={};
+try{D=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){D={}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+document.getElementById("top").innerHTML='<div class="sec"><div class="sb"><div class="fr">'+["Tanggal meeting","Peserta","Lokasi / link"].map(function(l,i){return '<div><small>'+l+'</small><input type="text" data-k="hd'+i+'"></div>'}).join("")+'</div></div></div>';
+var a="";
+S.forEach(function(s,i){
+ a+='<div class="sec"><div class="sh"><b>'+s[0]+'</b><span>'+s[1]+'</span></div><div class="sb">';
+ s[2].forEach(function(t,j){
+  var k=i+"_"+j;
+  a+='<div class="it"><label class="q"><input type="checkbox" data-k="c'+k+'"><span>'+esc(t[0])+'</span></label><div class="ch" data-q="'+k+'" data-m="'+(t[2]?1:0)+'">'+t[1].concat(["Lainnya"]).map(function(o){return '<button type="button" class="chip" data-v="'+esc(o)+'">'+esc(o)+(o==="Lainnya"?"...":"")+'</button>'}).join("")+'</div><input type="text" class="oth hid" data-k="o'+k+'" placeholder="Tulis jawaban sendiri"></div>';
+ });
+ if(s[3].length)a+='<div class="fr">'+s[3].map(function(f,j){return '<div><small>'+f+'</small><input type="text" data-k="f'+i+'_'+j+'"></div>'}).join("")+'</div>';
+ a+='<div class="nt"><small>Catatan / keputusan</small><textarea data-k="n'+i+'"></textarea></div></div></div>';
+});
+document.getElementById("app").innerHTML=a;
+var r="";
+for(var i=0;i<8;i++){r+='<tr>'+["Tugas","PIC","Deadline","Status"].map(function(l,j){return '<td><input type="text" placeholder="'+l+'" data-k="a'+i+'_'+j+'"></td>'}).join("")+'</tr>'}
+document.getElementById("ai").innerHTML=r;
+var els=[].slice.call(document.querySelectorAll("[data-k]"));
+var rows=[].slice.call(document.querySelectorAll(".ch"));
+function grow(t){t.style.height="auto";t.style.height=Math.max(t.scrollHeight+2,56)+"px"}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function sel(k){return D["s"+k]||[]}
+function paint(row){
+ var k=row.dataset.q,s=sel(k);
+ [].forEach.call(row.children,function(b){b.classList.toggle("on",s.indexOf(b.dataset.v)>-1)});
+ row.parentNode.querySelector(".oth").classList.toggle("hid",s.indexOf("Lainnya")<0);
+}
+function prog(){
+ var cb=els.filter(function(e){return e.type==="checkbox"});
+ var n=cb.filter(function(e){return e.checked}).length;
+ document.getElementById("pt").textContent=n+" dari "+cb.length+" poin dibahas";
+ document.getElementById("pb").style.width=(cb.length?n/cb.length*100:0)+"%";
+}
+function load(){
+ els.forEach(function(e){var v=D[e.dataset.k];if(e.type==="checkbox")e.checked=!!v;else{e.value=v||"";if(e.tagName==="TEXTAREA")grow(e)}});
+ rows.forEach(paint);prog();
+}
+els.forEach(function(e){
+ e.addEventListener(e.type==="checkbox"?"change":"input",function(){
+  D[e.dataset.k]=e.type==="checkbox"?e.checked:e.value;
+  if(e.tagName==="TEXTAREA")grow(e);save();prog();
+ });
+});
+rows.forEach(function(row){
+ row.addEventListener("click",function(ev){
+  var b=ev.target.closest(".chip");if(!b)return;
+  var k=row.dataset.q,s=sel(k).slice(),v=b.dataset.v,i=s.indexOf(v);
+  if(i>-1)s.splice(i,1);
+  else{if(row.dataset.m!=="1")s=[];s.push(v)}
+  D["s"+k]=s;
+  // tandai otomatis sebagai sudah dibahas
+  var cb=row.parentNode.querySelector("input[type=checkbox]");
+  if(s.length&&!cb.checked){cb.checked=true;D[cb.dataset.k]=true}
+  paint(row);save();prog();
+ });
+});
+document.getElementById("rs").addEventListener("click",function(){
+ var b=this;
+ if(b.dataset.s!=="1"){b.dataset.s="1";b.textContent="Yakin? Klik lagi untuk menghapus semua";setTimeout(function(){b.dataset.s="";b.textContent="Kosongkan"},4000);return}
+ D={};save();load();b.dataset.s="";b.textContent="Kosongkan";
+});
+window.addEventListener("beforeprint",function(){els.forEach(function(e){if(e.tagName==="TEXTAREA")grow(e)})});
+load();
+
+// ---- PDF ----
+function buildPdf(){
+ var J=window.jspdf.jsPDF,d=new J({unit:"pt",format:"a4"}),y=50,M=44,mw=507;
+ function ln(t,sz,b,ind,col){
+  d.setFont("helvetica",b?"bold":"normal");d.setFontSize(sz);if(col)d.setTextColor(col[0],col[1],col[2]);else d.setTextColor(0,0,0);
+  d.splitTextToSize(String(t),mw-(ind||0)).forEach(function(l){if(y>800){d.addPage();y=50}d.text(l,M+(ind||0),y);y+=sz+4});
+ }
+ function gap(n){y+=n}
+ ln("Agenda Meeting: Ekspor Kopi Temanggung",17,1,0,[59,90,64]);gap(2);
+ ln("Tanggal: "+(D.hd0||"-")+"   Peserta: "+(D.hd1||"-")+"   Lokasi: "+(D.hd2||"-"),10);gap(6);
+ S.forEach(function(s,i){
+  gap(6);if(y>740){d.addPage();y=50}
+  ln(s[0]+"  ("+s[1]+")",12,1,0,[59,90,64]);
+  s[2].forEach(function(t,j){
+   var k=i+"_"+j,ans=sel(k).filter(function(x){return x!=="Lainnya"});
+   if(sel(k).indexOf("Lainnya")>-1)ans.push("Lainnya: "+(D["o"+k]||"-"));
+   ln((D["c"+k]?"[x] ":"[ ] ")+t[0],10,0);
+   if(ans.length)ln("Jawaban: "+ans.join(", "),10,1,18);
+  });
+  s[3].forEach(function(f,j){var v=D["f"+i+"_"+j];if(v)ln(f+": "+v,10,0,18)});
+  if(D["n"+i])ln("Catatan: "+D["n"+i],10,0,18);
+ });
+ gap(10);ln("Action Items",12,1,0,[59,90,64]);
+ for(var i=0;i<8;i++){var p=[0,1,2,3].map(function(j){return D["a"+i+"_"+j]||""});if(p.join(""))ln((i+1)+". "+p[0]+" | PIC: "+p[1]+" | Deadline: "+p[2]+" | Status: "+p[3],10,0)}
+ if(D.dec){gap(6);ln("Keputusan utama:",10,1);ln(D.dec,10,0)}
+ if(D.open){gap(6);ln("Pertanyaan terbuka:",10,1);ln(D.open,10,0)}
+ return d.output("blob");
+}
+document.getElementById("dl").addEventListener("click",function(){
+ var b=this;
+ try{
+  if(!window.jspdf)throw new Error("file jspdf.umd.min.js belum termuat. Pastikan file itu ikut diupload ke repo.");
+  var blob=buildPdf(),u=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=u;a.download="agenda-meeting-ekspor-kopi.pdf";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(u)},4000);
+ document.getElementById("err").textContent="";}catch(e){b.textContent="Gagal, coba lagi";document.getElementById("err").textContent="Penyebab: "+(e&&e.message?e.message:e);setTimeout(function(){b.textContent="Unduh PDF"},3000)}
+});
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>
