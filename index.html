@@ -60,7 +60,7 @@ td{padding:2px 4px}
 <body>
 <main>
 <h1>Agenda Meeting: Ekspor Kopi Temanggung</h1>
-<p class="sub">Green beans &middot; ketuk pilihan atau isi sendiri. Jawaban tersimpan otomatis di perangkat ini. (versi 4)</p>
+<p class="sub">Green beans &middot; ketuk pilihan atau isi sendiri. Jawaban tersimpan otomatis di perangkat ini. (versi 5)</p>
 <div class="bar">
  <div class="prog"><span id="pt"></span><i><b id="pb"></b></i></div>
  <button id="dl">Unduh PDF</button>
@@ -79,7 +79,7 @@ td{padding:2px 4px}
 <script>
 // item: [teks, [pilihan], multi]  ; field: label
 var S=[
-["1. Produk","Bagian: Partner",[
+["1. Produk","Bagian: Partner 2 (Barang)",[
 ["Produk fokus",["Arabica","Robusta","Arabica + Robusta"]],
 ["Proses",["Natural","Washed","Honey","Giling basah"]],
 ["Spesifikasi yang bisa dijamin",["Kadar air","Defect","Screen size","Skor cupping"],1],
@@ -91,40 +91,40 @@ var S=[
 ["2. Sampel","Bagian: Bersama",[
 ["Jumlah lot sampel",["3","4","5"]],
 ["Ukuran sampel per paket",["250 g","300 g"]],
-["Siapa mengemas dan memberi label",["Partner","Saya","Bergantian"]],
-["Siapa menanggung biaya sampel dan kurir",["Saya","Partner","Dibagi dua"]]],
+["Siapa mengemas dan memberi label",["Partner 1","Partner 2","Bergantian"]],
+["Siapa menanggung biaya sampel dan kurir",["Partner 1","Partner 2","Dibagi dua"]]],
 ["Tanggal sampel siap","Jumlah paket","Anggaran sampel + kurir (Rp)"]],
 ["3. Harga dan margin","Bagian: Bersama (paling penting)",[
-["Harga beli dari partner, franco di",["Gudang petani","Gudang partner","Pelabuhan"]],
+["Harga beli dari Partner 2, franco di",["Gudang petani","Gudang Partner 2","Pelabuhan"]],
 ["Biaya lain yang dihitung",["Sortir","Packing","Transport ke pelabuhan","Fee undername","Fumigasi","Phytosanitary","COO"],1],
-["Pembagian keuntungan (saya : partner)",["50 : 50","60 : 40","70 : 30"]],
+["Pembagian keuntungan (Partner 1 : Partner 2)",["50 : 50","60 : 40","70 : 30"]],
 ["Dasar harga jual",["Acuan pasar + differential","Harga tetap"]],
 ["Masa berlaku penawaran",["3 hari","5 hari","7 hari"]],
-["Risiko kalau harga naik setelah kontrak",["Saya","Partner","Dibagi dua","Klausul penyesuaian harga"]]],
+["Risiko kalau harga naik setelah kontrak",["Partner 1","Partner 2","Dibagi dua","Klausul penyesuaian harga"]]],
 ["Harga beli (Rp/kg)","Total biaya lain (Rp/kg)","Margin target (%)"]],
 ["4. Arus uang dan risiko","Bagian: Bersama",[
-["Pembiaya pembelian barang (modal kerja)",["Saya","Partner","Patungan"]],
+["Pembiaya pembelian barang (modal kerja)",["Partner 1","Partner 2","Patungan"]],
 ["Termin bayar buyer",["DP 30%","DP 50%","L/C at sight"]],
-["Kapan partner dibayar",["Setelah DP buyer","Sebelum kapal berangkat","Setelah pelunasan"]],
-["Kalau buyer batal atau klaim kualitas",["Saya tanggung","Partner tanggung","Dibagi dua"]],
+["Kapan Partner 2 dibayar",["Setelah DP buyer","Sebelum kapal berangkat","Setelah pelunasan"]],
+["Kalau buyer batal atau klaim kualitas",["Partner 1 tanggung","Partner 2 tanggung","Dibagi dua"]],
 ["Perjanjian tertulis kerja sama",["Sudah ada","Dibuat minggu ini","Belum"]]],[]],
-["5. Dokumen dan legal","Bagian: Anda",[
+["5. Dokumen dan legal","Bagian: Partner 1 (Dokumen)",[
 ["Status undername",["Sudah siap","Sedang diurus","Belum"]],
-["Dokumen dari partner",["Data barang","Fumigasi","Uji lab","Asal barang"],1],
+["Dokumen dari Partner 2",["Data barang","Fumigasi","Uji lab","Asal barang"],1],
 ["Sertifikasi tambahan",["Tidak perlu","Organik","Rainforest"]],
 ["Syarat kemasan dan marking",["Karung jute 60 kg","GrainPro + jute","Sesuai buyer"]]],[]],
 ["6. Logistik","Bagian: Bersama",[
 ["Pelabuhan asal",["Semarang","Surabaya"]],
 ["Ukuran kiriman pertama",["LCL","1 x 20 ft","Air freight (kecil)"]],
-["Freight forwarder dicari oleh",["Saya","Partner"]],
-["Pre-shipment inspection oleh",["Saya","Partner","Pihak ketiga"]]],
+["Freight forwarder dicari oleh",["Partner 1","Partner 2"]],
+["Pre-shipment inspection oleh",["Partner 1","Partner 2","Pihak ketiga"]]],
 ["Lead time PO ke pelabuhan (minggu)"]],
-["7. Pemasaran dan buyer","Bagian: Anda (partner perlu tahu)",[
-["Pembagian tugas cari buyer",["Saya cari buyer, partner siapkan materi","Dibagi per negara"]],
-["Materi dari partner",["Foto kebun","Profil petani","Skor cupping"],1],
+["7. Pemasaran dan buyer","Bagian: Partner 1 (Partner 2 perlu tahu)",[
+["Pembagian tugas cari buyer",["Partner 1 cari buyer, Partner 2 siapkan materi","Dibagi per negara"]],
+["Materi dari Partner 2",["Foto kebun","Profil petani","Skor cupping"],1],
 ["Website satu halaman",["Setuju, dibuat","Nanti dulu"]],
 ["Anggaran awal untuk",["Sampel","Kurir","Website","Pameran"],1]],
-["Batas waktu materi partner","Anggaran pemasaran (Rp)"]],
+["Batas waktu materi Partner 2","Anggaran pemasaran (Rp)"]],
 ["8. Rencana waktu 8 minggu","Bagian: Bersama",[
 ["Frekuensi check-in",["Mingguan","2x seminggu","2 mingguan"]],
 ["Target mingguan",["Sudah disepakati","Belum"]],
@@ -210,7 +210,7 @@ function buildPdf(){
   gap(6);if(y>740){d.addPage();y=50}
   ln(s[0]+"  ("+s[1]+")",12,1,0,[59,90,64]);
   s[2].forEach(function(t,j){
-   var k=i+"_"+j,ans=sel(k).filter(function(x){return x!=="Lainnya"});
+   var k=i+"_"+j,ans=sel(k).filter(function(x){return x!=="Lainnya"&&S[i][2][j][1].indexOf(x)>-1});
    if(sel(k).indexOf("Lainnya")>-1)ans.push("Lainnya: "+(D["o"+k]||"-"));
    ln((D["c"+k]?"[x] ":"[ ] ")+t[0],10,0);
    if(ans.length)ln("Jawaban: "+ans.join(", "),10,1,18);
